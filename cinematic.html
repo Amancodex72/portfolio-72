@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aman | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--cream:#efe6d2;--ink:#1b1220;--text:#f3ece2;--muted:#b9a9b4;--gold:#f2c14e;--wine:#c2415f}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05020a;color:var(--text);font:400 1.05rem/1.6 "Instrument Sans",system-ui,sans-serif}
+.stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#3a1550 0%,#12081a 55%,#05020a 100%);transition:opacity .7s}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,#000c 100%);pointer-events:none;z-index:5}
+.leave .stage{opacity:0}
+
+.nw{position:absolute;inset:0;transition:opacity 1s}
+.go .nw{opacity:0}
+.name{position:absolute;top:50%;left:50%;translate:-50% -56%;display:flex;gap:.03em;font:800 clamp(4.5rem,27vw,14rem)/1 "Bricolage Grotesque",sans-serif;color:var(--cream);text-shadow:0 0 50px #f2c14e55;animation:dim 1.2s 3.9s both}
+.name span{display:inline-block;opacity:0;animation:letter 1.3s cubic-bezier(.2,.8,.2,1) var(--d) both,var(--m) 1.3s ease-in-out 2.45s,wave 3.2s ease-in-out calc(3.8s + var(--d)) infinite}
+.name span:nth-child(1){--d:.5s;--m:mastiA}.name span:nth-child(2){--d:.75s;--m:mastiM}.name span:nth-child(3){--d:1s;--m:mastiM2}.name span:nth-child(4){--d:1.25s;--m:mastiN}
+/* masti: bahar wale A aur N jagah badalte hain, beech wale M aur A ek doosre ke upar se kudte hain, phir sab wapas apni jagah */
+@keyframes mastiA{0%{translate:0 0;rotate:0deg}50%{translate:2.2em -.7em;rotate:360deg}100%{translate:0 0;rotate:720deg}}
+@keyframes mastiN{0%{translate:0 0;rotate:0deg}50%{translate:-2.2em .35em;rotate:-360deg}100%{translate:0 0;rotate:-720deg}}
+@keyframes mastiM{0%{translate:0 0;rotate:0deg}50%{translate:.75em -.5em;rotate:-180deg}100%{translate:0 0;rotate:-360deg}}
+@keyframes mastiM2{0%{translate:0 0;rotate:0deg}50%{translate:-.75em .3em;rotate:180deg}100%{translate:0 0;rotate:360deg}}
+@keyframes wave{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -.07em;rotate:-1.5deg}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.go .card h1{animation:drift 4s ease-in-out 1.6s infinite}
+.go .key{animation:drift 4s ease-in-out 2.2s infinite}
+@keyframes letter{from{opacity:0;filter:blur(30px);transform:scale(2.4) translateY(40px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes dim{to{opacity:.3;transform:scale(1.06)}}
+.beam{position:absolute;top:0;bottom:0;left:0;width:28%;background:linear-gradient(90deg,transparent,#ffffff26,transparent);transform:skewX(-20deg) translateX(-250%);animation:beam 1.8s 1.7s ease-in-out both}
+@keyframes beam{to{transform:skewX(-20deg) translateX(550%)}}
+
+.card{position:absolute;z-index:1;left:3vw;right:3vw;top:4rem;bottom:3rem;background:var(--cream);color:var(--ink);border-radius:2rem;padding:2rem 1.4rem;box-shadow:0 30px 80px #000a;opacity:0;transform:translateY(140px) scale(.92);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.go .card{opacity:1;transform:none}
+.p{opacity:0;filter:blur(10px);transform:translate(var(--x,0px),var(--y,40px));transition:opacity 1s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s),filter 1s var(--d,0s)}
+.go .p{opacity:1;filter:none;transform:none}
+.card h1{margin:0;font:800 clamp(2.4rem,9vw,4.6rem)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em}
+.line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1rem;font:500 clamp(1.3rem,3vw,1.9rem) "Bricolage Grotesque",sans-serif}
+.key{display:inline-block;padding:.4rem 1.1rem;border-radius:.8rem;background:#fff;border:1px solid #1b122033;box-shadow:0 6px 0 #1b122040;font-weight:700}
+.lede{max-width:40ch;margin:1.2rem 0;color:#4a3a45;font-size:1rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:600;background:var(--ink);color:var(--cream)}
+
+.photo{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:0;height:min(80vh,760px);max-width:94vw;object-fit:contain;object-position:bottom;opacity:0;animation:front 1.6s 4s cubic-bezier(.15,.85,.25,1) both;transition:height 1.4s cubic-bezier(.2,.8,.2,1),bottom 1.4s cubic-bezier(.2,.8,.2,1),left 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes front{from{opacity:0;transform:scale(2.7) translateY(10%);filter:blur(20px) drop-shadow(0 30px 50px #000)}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 30px 50px #000a)}}
+.go .photo{bottom:3rem;height:40vh}
+
+.skip{all:unset;cursor:pointer;position:absolute;z-index:6;right:1rem;top:calc(1rem + env(safe-area-inset-top,0px));padding:.5rem 1.1rem;border-radius:999px;border:1px solid #ffffff44;color:var(--muted);font-size:.9rem;background:#00000055}
+.skip:hover{color:var(--text)}
+
+@media (min-width:761px){
+  .stage{--ch:min(72vh,540px)}
+  .card{left:50%;right:auto;top:50%;bottom:auto;width:min(94vw,1080px);height:var(--ch);translate:-50% -50%;padding:3rem}
+  .card .copy{max-width:52%}
+  .go .photo{left:calc(50% + min(94vw,1080px)*.23);bottom:calc(50% - var(--ch)/2);height:calc(var(--ch)*.98)}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="nw"><div class="name" aria-label="Aman"><span>A</span><span>M</span><span>A</span><span>N</span></div><div class="beam"></div></div>
+  <div class="card">
+    <div class="copy">
+      <h1 class="p" style="--x:-140px;--y:0px;--d:.25s">Hi, I’m Aman.</h1>
+      <div class="line p" style="--x:-140px;--y:0px;--d:.4s"><span>I am a</span><span class="key">CSE Diploma Student</span></div>
+      <p class="lede p" style="--y:60px;--d:.55s">CSE diploma student with a strong base in programming concepts and real work experience in data entry and stock management.</p>
+      <span class="btn p" style="--y:80px;--d:.7s">Start a project</span>
+    </div>
+  </div>
+  <img class="photo" id="photo" src="aman.png" alt="Aman in a tan double-breasted suit">
+  <button class="skip" id="skip" type="button">Skip intro</button>
+</div>
+<script>
+(function(){
+  /* Cinematic khatam hone par ye page khulega. Naam badalna ho to sirf yahan badlo. */
+  var NEXT="index.html";
+
+  var root=document.documentElement,left=false;
+  function leave(){
+    if(left)return;left=true;root.classList.add("leave");
+    setTimeout(function(){location.replace(NEXT);},750);
+  }
+  document.getElementById("skip").addEventListener("click",leave);
+  setTimeout(function(){root.classList.add("go");},6000);
+  setTimeout(leave,8700);
+})();
+</script>
+</body>
+    </html>
